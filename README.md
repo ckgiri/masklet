@@ -20,6 +20,26 @@ It works with a plain `<input>`, and with React through `masklet/react`.
 
 All ID numbers on this page are made up. The Aadhaar, PAN and GSTIN examples were created to pass the checksums, and they do not belong to anyone. The card numbers are public test numbers that payment companies publish for testing.
 
+## Screenshots
+
+An Aadhaar field with masklet. It shows the formatted value, the raw value, and whether the number is complete and passes the checksum:
+
+<img src="https://raw.githubusercontent.com/ckgiri/masklet/main/docs/screenshots/live-aadhaar.png" alt="masklet Aadhaar field showing 4567 8901 2341, with the raw value and checks for complete and checksum valid" width="560">
+
+Ready-made masks for Indian IDs: Aadhaar, PAN, GSTIN, IFSC and PIN code, each with its own check:
+
+![masklet preset cards for Aadhaar, PAN, GSTIN, IFSC and PIN code, all filled with fake example values that pass their checks](https://raw.githubusercontent.com/ckgiri/masklet/main/docs/screenshots/indian-ids.png)
+
+Rupee amounts grouped in lakh and crore, shown here in dark mode:
+
+![masklet rupee field showing ₹1,23,45,678.50 and a table of grouping examples, in dark mode](https://raw.githubusercontent.com/ckgiri/masklet/main/docs/screenshots/rupees-dark.png)
+
+On a phone, the Aadhaar field opens the number keypad:
+
+<img src="https://raw.githubusercontent.com/ckgiri/masklet/main/docs/screenshots/mobile.png" alt="masklet demo on a phone with the Aadhaar field filled in" width="300">
+
+All values in the screenshots are fake. [Try them yourself in the live demo](https://ckgiri.github.io/masklet/).
+
 ## Features
 
 - **Indian formats built in.** Aadhaar, PAN, GSTIN, IFSC, PIN code, Indian mobile numbers and rupee amounts.
