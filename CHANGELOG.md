@@ -2,6 +2,15 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 - Unreleased
+
+No code or behavior changes.
+
+- New [live demo](https://ckgiri.github.io/masklet/): try every preset, the pattern playground and the rupee formatter in your browser. It runs fully in the browser and makes no outside requests.
+- `homepage` in `package.json` now points to the live demo, so the npm page links to it. The GitHub link is still under "Repository".
+- README: a link to the live demo under the badges.
+- New `demo:build` script that rebuilds the demo's copy of masklet.
+
 ## 1.0.0 - 2026-11-28
 
 First release.
