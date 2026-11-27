@@ -1,6 +1,6 @@
 {
   "name": "masklet",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Input masks for form fields: phone numbers, dates, cards and Indian formats like Aadhaar, PAN, GSTIN, IFSC, PIN code and rupee amounts. Plain JavaScript and React 19.",
   "keywords": [
     "input-mask",

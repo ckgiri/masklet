@@ -2,7 +2,13 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## 1.1.0 - Unreleased
+## 1.2.0 - Unreleased
+
+Documentation only. No code or behavior changes.
+
+- README: new "Screenshots" section with four images from the live demo: the Aadhaar field with its checks, the Indian ID presets, rupee amounts in lakh and crore (dark mode), and the demo on a phone. All values shown are fake.
+
+## 1.1.0 - 2026-11-28
 
 No code or behavior changes.
 
