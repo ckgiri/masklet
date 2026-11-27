@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input Masks for Aadhaar, PAN, Phone and Cards | masklet</title>
+<meta name="description" content="Free, open-source input masks for Aadhaar, PAN, GSTIN, IFSC, phone numbers, dates, cards and rupee amounts, with real checksums. For plain JS and React 19.">
+<link rel="canonical" href="https://ckgiri.github.io/masklet/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6d28d9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
+<!-- Link previews (WhatsApp, LinkedIn, Facebook, Slack, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="masklet">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://ckgiri.github.io/masklet/">
+<meta property="og:title" content="masklet: input masks that know Indian formats">
+<meta property="og:description" content="Masks for Aadhaar, PAN, GSTIN, IFSC, phone numbers, dates, cards and rupee amounts, with real checksums. Plain JavaScript and React 19. Try the live demo.">
+<meta property="og:image" content="https://ckgiri.github.io/masklet/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="masklet: masked fields for Aadhaar, PAN, phone and rupee amounts, under the title: Input masks that know Indian formats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="masklet: input masks that know Indian formats">
+<meta name="twitter:description" content="Masks for Aadhaar, PAN, GSTIN, IFSC, phone numbers, dates, cards and rupee amounts, with real checksums. Try the live demo.">
+<meta name="twitter:image" content="https://ckgiri.github.io/masklet/og-image.png">
+<meta name="twitter:image:alt" content="masklet: masked fields for Aadhaar, PAN, phone and rupee amounts">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d28d9'/%3E%3Crect x='5' y='10' width='22' height='12' rx='3' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='10' cy='16' r='1.6' fill='white'/%3E%3Ccircle cx='14.5' cy='16' r='1.6' fill='white'/%3E%3Ccircle cx='19' cy='16' r='1.6' fill='white'/%3E%3Cpath d='M23 13v6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fafafc;
+  --surface: #ffffff;
+  --surface-2: #f4f3f8;
+  --text: #13111c;
+  --muted: #4d4a5c;
+  --border: #e5e3ee;
+  --border-strong: #c9c5d8;
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-text: #ffffff;
+  --accent-soft: #f1ebfd;
+  --ok: #166534;
+  --ok-bg: #dcfce7;
+  --bad: #b42318;
+  --bad-bg: #fde8e7;
+  --off: #4d4a5c;
+  --off-bg: #eeedf3;
+  --code-bg: #110e1c;
+  --code-text: #e2deef;
+  --code-muted: #9d97b5;
+  --shadow: 0 1px 2px rgba(19, 17, 28, .04), 0 6px 24px rgba(19, 17, 28, .06);
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0b10;
+    --surface: #12121a;
+    --surface-2: #191922;
+    --text: #ebe9f2;
+    --muted: #aba7bb;
+    --border: #252431;
+    --border-strong: #3a3849;
+    --accent: #b9a5ff;
+    --accent-hover: #cfc1ff;
+    --accent-text: #1a0b3d;
+    --accent-soft: #1f1934;
+    --ok: #86efac;
+    --ok-bg: #0f2a1a;
+    --bad: #fca5a5;
+    --bad-bg: #331414;
+    --off: #aba7bb;
+    --off-bg: #1e1d28;
+    --code-bg: #08070e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .35);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+code, pre { font-family: var(--mono); }
+:not(pre) > code { font-size: .9em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--accent-text); padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+.brand .ver { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; }
+.nav-links { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav-links a:hover { color: var(--text); }
+.nav-links .icon-link { display: inline-flex; align-items: center; gap: 6px; }
+.nav-links svg { width: 18px; height: 18px; }
+@media (max-width: 820px) { .nav-links .hide-sm { display: none; } }
+@media (max-width: 600px) { .nav-links { gap: 16px; } .nav-links .hide-xs, .brand .ver { display: none; } .nav .wrap { gap: 12px; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2;
+  min-height: 42px; padding: 10px 18px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.small { min-height: 36px; padding: 7px 12px; font-size: 14px; border-radius: 8px; }
+.btn.ghost { background: transparent; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Fields ---------- */
+.label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.label .hint { font-weight: 500; color: var(--muted); }
+.field {
+  width: 100%; font-family: var(--mono); font-size: 17px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; min-height: 46px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field::placeholder { color: var(--muted); opacity: .85; }
+.field:hover { border-color: var(--muted); }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.field.text { font-family: var(--font); }
+
+/* ---------- Pills and readouts ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font); font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px; white-space: nowrap; line-height: 1.5; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+.pill.off { color: var(--off); background: var(--off-bg); }
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 0; }
+.readouts > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+.readouts dt { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.readouts dd { margin: 2px 0 0; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; min-height: 1.5em; }
+.reason { margin: 0; font-size: 14px; color: var(--bad); min-height: 1.5em; }
+.reason.info { color: var(--muted); }
+.empty { color: var(--muted); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 80px 0 64px; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask-image: radial-gradient(70% 60% at 50% 20%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 20%, #000 30%, transparent 85%);
+  opacity: .9;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 999px; padding: 4px 12px; margin-bottom: 22px;
+}
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+@media (max-width: 600px) { .eyebrow { font-size: 12px; } .eyebrow .dot { display: none; } }
+.hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.08; letter-spacing: -.035em; margin: 0 auto 18px; max-width: 880px; font-weight: 800; }
+.hero h1 .accent { color: var(--accent); }
+.hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto 34px; }
+.hero-demo { max-width: 640px; margin: 0 auto 30px; text-align: start; }
+.hero-demo .card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.hero-field { font-size: clamp(22px, 5vw, 32px); letter-spacing: .06em; padding: 14px 18px; min-height: 64px; text-align: center; border-width: 2px; }
+.hero-demo .btn-row { justify-content: space-between; align-items: center; }
+.hero-demo .readouts { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 600px) { .hero-demo .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-demo .readouts dd { font-size: 13px; } }
+.hero-demo .fine { font-size: 13px; color: var(--muted); margin: 0; }
+.install-pill {
+  display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
+  font-family: var(--mono); font-size: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 6px 6px 6px 16px; box-shadow: var(--shadow);
+}
+.install-pill .prompt { color: var(--muted); user-select: none; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; margin-top: 40px; color: var(--muted); font-size: 14px; }
+.stats strong { display: block; font-size: 22px; color: var(--text); letter-spacing: -.02em; }
+
+/* ---------- Sections ---------- */
+section.block { padding: 80px 0; border-top: 1px solid var(--border); }
+@media (max-width: 600px) { section.block { padding: 56px 0; } .hero { padding: 56px 0 48px; } }
+.section-head { max-width: 720px; margin-bottom: 36px; }
+.section-head .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.section-head h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 12px; }
+.section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+.note { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.card-head h2, .card-head h3, .card-head h4 { margin: 0; font-size: 16px; letter-spacing: -.01em; }
+.card-head .sub { color: var(--muted); font-size: 13px; font-family: var(--mono); }
+.card-body { padding: 20px; }
+@media (max-width: 600px) { .card-body { padding: 16px; } .card-head { padding: 12px 16px; } }
+
+/* ---------- Features ---------- */
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .feature-grid { grid-template-columns: minmax(0, 1fr); } }
+.feature { padding: 24px; }
+.feature .icon { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+.feature .icon svg { width: 22px; height: 22px; }
+.feature h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -.01em; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- Presets ---------- */
+.group + .group { margin-top: 44px; }
+.group-title { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 20px; letter-spacing: -.015em; }
+.group-title .count { font-size: 13px; font-weight: 600; color: var(--muted); }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.preset { display: flex; flex-direction: column; }
+.aside { align-self: start; display: flex; flex-direction: column; gap: 8px; padding: 24px; text-decoration: none; color: var(--text); border-style: dashed; box-shadow: none; background: transparent; }
+.aside:hover { border-color: var(--accent); }
+.aside-title { font-weight: 700; font-size: 16px; }
+.aside-text { color: var(--muted); font-size: 15px; }
+.aside-more { color: var(--accent); font-weight: 600; font-size: 14px; margin-top: auto; }
+.preset .card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; flex: 1; align-content: start; }
+.preset .desc { margin: 0; color: var(--muted); font-size: 14px; }
+.preset .label-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.preset .label-row .label { margin: 0; }
+.preset .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.preset .readouts > div:first-child, .preset .readouts > div:nth-child(4) { grid-column: 1 / -1; }
+.btn.link { min-height: 32px; padding: 4px 10px; font-size: 13px; border-radius: 8px; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background: var(--accent-soft); }
+.btn.link:hover { border-color: var(--accent); }
+
+/* ---------- Rupees ---------- */
+.two-col { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: start; }
+.two-col.val { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+@media (max-width: 900px) { .two-col, .two-col.val { grid-template-columns: minmax(0, 1fr); } }
+.words { font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; letter-spacing: -.02em; margin: 0; min-height: 1.4em; overflow-wrap: anywhere; }
+.words .empty { font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.words small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table th { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.table tr:last-child td { border-bottom: 0; }
+.table td.mono, .table td code { font-family: var(--mono); }
+.table .arrow { color: var(--muted); }
+.table th:first-child, .table td:first-child { padding-left: 20px; }
+.table th:last-child, .table td:last-child { padding-right: 20px; }
+.table-wrap { overflow-x: auto; }
+.table td.mono { white-space: nowrap; }
+@media (max-width: 600px) {
+  .paste-table thead tr, .paste-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--border); }
+  .paste-table tbody tr:last-child { border-bottom: 0; }
+  .paste-table th, .paste-table td { border-bottom: 0; }
+  .paste-table th:last-child { display: none; }
+  .paste-table td:last-child { grid-column: 1 / -1; padding: 0 16px 12px; }
+}
+.card-note { padding: 14px 20px 18px; border-top: 1px solid var(--border); }
+.card-note p { margin: 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) { .table th:first-child, .table td:first-child { padding-left: 16px; } .table th:last-child, .table td:last-child { padding-right: 16px; } .card-note { padding: 12px 16px 16px; } }
+
+/* ---------- Playground ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { appearance: none; font-family: var(--mono); font-size: 13px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.error { margin: 0; font-size: 14px; color: var(--bad); }
+.error:empty { display: none; }
+
+/* ---------- Caret ---------- */
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+.steps b { color: var(--text); }
+.caret-line { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+.caret-line mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 1px; }
+
+/* ---------- Validators ---------- */
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.check-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.check-row code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: anywhere; }
+
+/* ---------- Code ---------- */
+.code { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 12px; border: 1px solid color-mix(in srgb, var(--code-bg) 60%, var(--border)); overflow: hidden; }
+.code pre { margin: 0; padding: 54px 20px 18px; overflow: auto; font-size: 13.5px; line-height: 1.65; tab-size: 2; }
+.code::before { content: attr(data-title); position: absolute; top: 0; left: 0; right: 0; height: 40px; padding: 0 90px 0 20px; font-family: var(--mono); font-size: 12.5px; line-height: 40px; color: var(--code-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); pointer-events: none; }
+.code.one::before { display: none; }
+.code .copy {
+  position: absolute; top: 6px; right: 8px; z-index: 1;
+  appearance: none; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  color: var(--code-text); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 7px; padding: 5px 10px;
+}
+.code .copy:hover { background: rgba(255, 255, 255, .16); }
+.code .copy:focus-visible { outline-color: #cfc1ff; }
+.code.one { display: flex; align-items: center; gap: 8px; padding-right: 8px; }
+.code.one pre { flex: 1; min-width: 0; padding: 14px 0 14px 20px; }
+.code.one .copy { position: static; order: 2; flex: none; }
+.tok-k { color: #c9b4ff; }
+.tok-s { color: #9fe0b0; }
+.tok-c { color: var(--code-muted); }
+.tok-t { color: #8fc7ff; }
+.code-title { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+.code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .code-grid { grid-template-columns: minmax(0, 1fr); } }
+.code-grid > div { min-width: 0; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 18px; overflow-x: auto; }
+.tab { appearance: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.tab-panel p { margin: 0 0 14px; color: var(--muted); }
+@media (max-width: 600px) { .tabs { flex-wrap: wrap; overflow: visible; } .tab { padding: 8px 10px; } }
+
+/* ---------- Privacy ---------- */
+.privacy { display: flex; gap: 18px; padding: 24px; align-items: flex-start; }
+.privacy .icon { width: 42px; height: 42px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.privacy .icon svg { width: 22px; height: 22px; }
+.privacy h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.015em; }
+.privacy p { margin: 0 0 8px; color: var(--muted); }
+.privacy p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .privacy { flex-direction: column; padding: 20px; } }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--border); padding: 40px 0 80px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; gap: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer .links a { color: var(--text); text-decoration: none; font-weight: 600; }
+footer .links a:hover { text-decoration: underline; }
+footer p { margin: 0; max-width: 820px; }
+
+.toast {
+  position: fixed; left: 50%; top: 76px; z-index: 60; transform: translate(-50%, -8px);
+  background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600;
+  border-radius: 999px; padding: 8px 16px; opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.noscript { background: var(--bad-bg); color: var(--bad); padding: 12px 16px; border-radius: 10px; margin: 0 0 20px; font-size: 15px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="masklet home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><rect x="5" y="10" width="22" height="12" rx="3" fill="none" stroke="var(--accent-text)" stroke-width="2"/><circle cx="10" cy="16" r="1.6" fill="var(--accent-text)"/><circle cx="14.5" cy="16" r="1.6" fill="var(--accent-text)"/><circle cx="19" cy="16" r="1.6" fill="var(--accent-text)"/><path d="M23 13v6" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round"/></svg>
+      masklet
+      <span class="ver">1.0.0</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="#presets">Presets</a>
+      <a class="hide-sm" href="#playground">Playground</a>
+      <a class="hide-sm" href="#react">React</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a class="icon-link" href="https://github.com/ckgiri/masklet" aria-label="masklet on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="hide-xs">GitHub</span>
+      </a>
+      <a class="hide-xs" href="https://www.npmjs.com/package/masklet">npm</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Aadhaar, PAN, GSTIN, IFSC, PIN code, phone and rupees</div>
+      <h1 id="hero-title">Input masks that know <span class="accent">Indian formats</span></h1>
+      <p class="lead">masklet formats what users type, while they type. It checks the Aadhaar checksum, the GSTIN check character and card numbers, and groups rupees in lakh and crore. Plain JavaScript and React 19.</p>
+
+      <noscript><p class="noscript">The live demos on this page need JavaScript. The code samples work without it.</p></noscript>
+
+      <div class="card hero-demo">
+        <div class="card-head"><h2>Live demo</h2><span class="sub">attachMask(input, 'aadhaar')</span></div>
+        <div class="card-body">
+          <div>
+            <label class="label" for="hero-input">Aadhaar number <span class="hint">(use a fake number)</span></label>
+            <input class="field hero-field" id="hero-input" type="text" placeholder="0000 0000 0000" spellcheck="false">
+          </div>
+          <dl class="readouts" aria-live="polite">
+            <div><dt>Formatted</dt><dd id="hero-formatted"><span class="empty">empty</span></dd></div>
+            <div><dt>Raw value</dt><dd id="hero-raw"><span class="empty">empty</span></dd></div>
+            <div><dt>Complete</dt><dd id="hero-complete"><span class="pill off">No</span></dd></div>
+            <div><dt>Checksum valid</dt><dd id="hero-valid"><span class="pill off">Not yet</span></dd></div>
+          </dl>
+          <div class="btn-row">
+            <button class="btn primary" type="button" id="hero-fake">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+              Try a fake number
+            </button>
+            <button class="btn ghost small" type="button" id="hero-clear">Clear</button>
+          </div>
+          <p class="fine">The fake numbers are made up. They pass the Verhoeff checksum but belong to no one. Do not type a real Aadhaar number.</p>
+        </div>
+      </div>
+
+      <div class="install-pill">
+        <span><span class="prompt">$</span> npm install masklet</span>
+        <button class="btn small" type="button" data-copy-text="npm install masklet">Copy</button>
+      </div>
+      <div class="stats">
+        <div><strong id="stat-presets">14</strong>presets</div>
+        <div><strong>0</strong>dependencies</div>
+        <div><strong>~7.5 KB</strong>gzipped</div>
+        <div><strong>React 19</strong>ready</div>
+        <div><strong>MIT</strong>licensed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Features ===================== -->
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Why masklet</div>
+        <h2 id="features-title">Small, careful masks for real forms</h2>
+        <p>A mask helps users type the right thing. masklet also tells you when the value is complete and when it passes the format's own checks.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 13h3"/></svg></div>
+          <h3>Indian formats built in</h3>
+          <p>Aadhaar, PAN, GSTIN, IFSC, PIN code, Indian mobile numbers and rupee amounts. Pass a name like <code>'pan'</code>.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Real checks</h3>
+          <p>The Aadhaar Verhoeff checksum, the GSTIN check character, the card Luhn check, real dates with leap years, and expiry dates in the future.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M9 4h6M9 20h6"/></svg></div>
+          <h3>The caret stays put</h3>
+          <p>Type in the middle, delete over a space, replace a selection or paste. The blinking cursor stays where users expect it.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg></div>
+          <h3>Pasting just works</h3>
+          <p>Paste <code>+91 98765 43210</code>, <code>919876543210</code> or <code>09876543210</code>. The field shows <code>+91 98765 43210</code>.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Phone keyboards</h3>
+          <p>Sets <code>inputmode</code>, so phones show a number pad for digits, and <code>autocomplete</code> where a standard hint exists.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div>
+          <h3>Plain JS and React 19</h3>
+          <p><code>attachMask()</code> for any input. <code>MaskedInput</code> and <code>useMask</code> for React 18 and 19, with no <code>findDOMNode</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Presets ===================== -->
+  <section class="block" id="presets" aria-labelledby="presets-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Presets</div>
+        <h2 id="presets-title">Every preset, live</h2>
+        <p>Each field below uses <code>attachMask(input, name)</code>. Type into it, or press "Fill example" for a made-up value. The readouts show what your code gets.</p>
+      </div>
+      <div class="group" aria-labelledby="g-ids"><h3 class="group-title" id="g-ids">Indian IDs</h3><div class="preset-grid" data-group="ids"></div></div>
+      <div class="group" aria-labelledby="g-phone"><h3 class="group-title" id="g-phone">Phone</h3><div class="preset-grid" data-group="phone"></div></div>
+      <div class="group" aria-labelledby="g-date"><h3 class="group-title" id="g-date">Date and time</h3><div class="preset-grid" data-group="date"></div></div>
+      <div class="group" aria-labelledby="g-cards"><h3 class="group-title" id="g-cards">Cards</h3><div class="preset-grid" data-group="cards"></div></div>
+      <div class="group" aria-labelledby="g-money"><h3 class="group-title" id="g-money">Money</h3><div class="preset-grid" data-group="money">
+        <a class="card aside" href="#rupees">
+          <span class="aside-title">Lakh and crore in words</span>
+          <span class="aside-text">See the rupee amounts section for the amount in words, like "1.23 crore", and more grouping examples.</span>
+          <span class="aside-more">Go to rupee amounts <span aria-hidden="true">&darr;</span></span>
+        </a>
+      </div></div>
+      <p class="note">All examples are made up. The Aadhaar and GSTIN examples were created to pass the checksums. The card numbers are public test numbers. A valid checksum only means the number is well formed. It does not mean the number was issued.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Rupees ===================== -->
+  <section class="block" id="rupees" aria-labelledby="rupees-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Rupee amounts</div>
+        <h2 id="rupees-title">Lakh and crore, the Indian way</h2>
+        <p>In India, large numbers are grouped in lakh and crore. A lakh is 1,00,000 (one hundred thousand). A crore is 1,00,00,000 (ten million). The <code>inr</code> mask groups amounts this way as the user types.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Type an amount</h3><span class="sub">'inr'</span></div>
+          <div class="card-body stack">
+            <div>
+              <label class="label" for="inr-input">Amount in rupees</label>
+              <input class="field" id="inr-input" type="text" placeholder="₹0.00" spellcheck="false">
+            </div>
+            <div aria-live="polite">
+              <p class="words" id="inr-words"><span class="empty">Type an amount</span></p>
+            </div>
+            <div class="btn-row">
+              <button class="btn small" type="button" data-inr="12345678.50">₹1.23 crore</button>
+              <button class="btn small" type="button" data-inr="250000">₹2.5 lakh</button>
+              <button class="btn small" type="button" data-inr="45000">₹45,000</button>
+            </div>
+            <p class="note" style="margin:0">The words line is worked out by this page, not by masklet. masklet gives the raw value <code id="inr-raw">""</code> as a plain number string.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Grouping examples</h3><span class="sub">format(value, mask)</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Typed</th><th scope="col">Field shows</th></tr></thead>
+              <tbody id="inr-table">
+                <tr><td class="mono">999</td><td class="mono">999</td></tr>
+                <tr><td class="mono">1000</td><td class="mono">1,000</td></tr>
+                <tr><td class="mono">100000</td><td class="mono">1,00,000</td></tr>
+                <tr><td class="mono">12345678.50</td><td class="mono">1,23,45,678.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-note">
+            <p>Shown with <code>createMask('inr', { symbol: false })</code>. By default the field starts with <code>₹</code>. Use <code>formatINR(12345678.5)</code> to show an amount in a table: <code>₹1,23,45,678.50</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Playground ===================== -->
+  <section class="block" id="playground" aria-labelledby="playground-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Playground</div>
+        <h2 id="playground-title">Make your own pattern</h2>
+        <p>Type a pattern. The test field below uses it right away. Each token is a place where the user types one character. Every other character is fixed: the mask adds it by itself.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Pattern and test field</h3><span class="sub">attachMask()</span></div>
+          <div class="card-body stack">
+            <div>
+              <label class="label" for="pattern-input">Your pattern</label>
+              <input class="field" id="pattern-input" type="text" value="AA 00 AA 0000" spellcheck="false" autocomplete="off" autocapitalize="off">
+            </div>
+            <div class="chips" role="group" aria-label="Example patterns">
+              <button class="chip" type="button" data-pattern="AA-0000">AA-0000</button>
+              <button class="chip" type="button" data-pattern="(000) 000-0000">(000) 000-0000</button>
+              <button class="chip" type="button" data-pattern="AA 00 AA 0000">AA 00 AA 0000</button>
+              <button class="chip" type="button" data-pattern="00/00">00/00</button>
+              <button class="chip" type="button" data-pattern="XXXX-XXXX-XXXX">XXXX-XXXX-XXXX</button>
+              <button class="chip" type="button" data-pattern="+\91 00000-00000">+\91 00000-00000</button>
+            </div>
+            <p class="error" id="pattern-error" aria-live="polite"></p>
+            <div>
+              <label class="label" for="pattern-test">Test field <span class="hint" id="pattern-hint">(a vehicle number, like MH 12 AB 1234)</span></label>
+              <input class="field" id="pattern-test" type="text" spellcheck="false">
+            </div>
+            <dl class="readouts" aria-live="polite">
+              <div><dt>Formatted</dt><dd id="pg-formatted"><span class="empty">empty</span></dd></div>
+              <div><dt>Raw value</dt><dd id="pg-raw"><span class="empty">empty</span></dd></div>
+              <div><dt>Complete</dt><dd id="pg-complete"><span class="pill off">No</span></dd></div>
+            </dl>
+            <div>
+              <p class="code-title">Your code</p>
+              <div class="code one"><button class="copy" type="button" data-copy="pg-code">Copy</button><pre><code id="pg-code" data-lang="js">attachMask(input, 'AA 00 AA 0000')</code></pre></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Tokens</h3><span class="sub">DEFAULT_TOKENS</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Token</th><th scope="col">Accepts</th></tr></thead>
+              <tbody>
+                <tr><td><code>0</code> or <code>9</code></td><td>A digit</td></tr>
+                <tr><td><code>a</code></td><td>A letter</td></tr>
+                <tr><td><code>A</code></td><td>A letter, made upper case</td></tr>
+                <tr><td><code>*</code></td><td>A letter or digit</td></tr>
+                <tr><td><code>X</code></td><td>A letter or digit, letters made upper case</td></tr>
+                <tr><td><code>\</code></td><td>Makes the next character fixed, even if it is a token. In <code>+\91</code>, the 9 is fixed.</td></tr>
+                <tr><td>Anything else</td><td>Fixed. The mask adds it by itself, like <code>-</code>, <code>/</code>, <code>(</code> or a space.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-note">
+            <p>In JavaScript strings, write a backslash twice: <code>'+\\91 00000-00000'</code>. The code box on the left does this for you. A preset name always wins over a pattern with the same text.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Caret ===================== -->
+  <section class="block" id="caret" aria-labelledby="caret-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Caret and paste</div>
+        <h2 id="caret-title">The cursor stays where you expect</h2>
+        <p>The caret is the blinking cursor in the field. Many masks jump it to the end after each change. masklet keeps it in place when you type in the middle, delete over a space, or paste.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Try it</h3><span class="sub">'aadhaar'</span></div>
+          <div class="card-body stack">
+            <div>
+              <label class="label" for="caret-input">Aadhaar number <span class="hint">(fake)</span></label>
+              <input class="field" id="caret-input" type="text" placeholder="0000 0000 0000" spellcheck="false">
+            </div>
+            <p class="caret-line" id="caret-pos" aria-live="polite">Caret position: none</p>
+            <ol class="steps">
+              <li><b>Type in the middle.</b> Click between two digits and type a digit. The digits after it move right, and the caret stays after what you typed.</li>
+              <li><b>Backspace over a space.</b> Put the caret just after a space and press Backspace. The digit before the space is deleted, not the space.</li>
+              <li><b>Paste.</b> Copy one of the values on the right and paste it. Both give the same result.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Paste these</h3><span class="sub">format(text, 'aadhaar')</span></div>
+          <div class="table-wrap">
+            <table class="table paste-table">
+              <thead><tr><th scope="col">Pasted text</th><th scope="col">Field shows</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="mono">234567890124</td>
+                  <td class="mono" data-format="234567890124">2345 6789 0124</td>
+                  <td><div class="btn-row"><button class="btn small" type="button" data-copy-text="234567890124">Copy</button><button class="btn small" type="button" data-paste="234567890124" aria-label="Paste 234567890124 into the field">Paste</button></div></td>
+                </tr>
+                <tr>
+                  <td class="mono">2345 6789 0124</td>
+                  <td class="mono" data-format="2345 6789 0124">2345 6789 0124</td>
+                  <td><div class="btn-row"><button class="btn small" type="button" data-copy-text="2345 6789 0124">Copy</button><button class="btn small" type="button" data-paste="2345 6789 0124" aria-label="Paste 2345 6789 0124 into the field">Paste</button></div></td>
+                </tr>
+                <tr>
+                  <td class="mono">2345-6789-0124</td>
+                  <td class="mono" data-format="2345-6789-0124">2345 6789 0124</td>
+                  <td><div class="btn-row"><button class="btn small" type="button" data-copy-text="2345-6789-0124">Copy</button><button class="btn small" type="button" data-paste="2345-6789-0124" aria-label="Paste 2345-6789-0124 into the field">Paste</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-note">
+            <p>The "Paste" buttons put the text into the field the same way a paste does, through the field's <code>input</code> event. 2345 6789 0124 is the made-up example from the README.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== React ===================== -->
+  <section class="block" id="react" aria-labelledby="react-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">React</div>
+        <h2 id="react-title">A component and a hook</h2>
+        <p>Import from <code>masklet/react</code>. It works with React 18 and 19, server rendering and Next.js. The code below is shown, not run.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="React examples">
+        <button class="tab" role="tab" type="button" id="tab-mi" aria-controls="panel-mi" aria-selected="true">MaskedInput</button>
+        <button class="tab" role="tab" type="button" id="tab-um" aria-controls="panel-um" aria-selected="false" tabindex="-1">useMask</button>
+        <button class="tab" role="tab" type="button" id="tab-rhf" aria-controls="panel-rhf" aria-selected="false" tabindex="-1">React Hook Form</button>
+        <button class="tab" role="tab" type="button" id="tab-next" aria-controls="panel-next" aria-selected="false" tabindex="-1">Next.js</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-mi" aria-labelledby="tab-mi" tabindex="0">
+        <p><code>MaskedInput</code> takes every normal <code>&lt;input&gt;</code> prop. <code>onValueChange</code> gets the raw value, the formatted value and <code>complete</code>.</p>
+        <div class="code" data-title="AadhaarField.jsx"><button class="copy" type="button" data-copy="code-mi">Copy</button><pre><code id="code-mi" data-lang="jsx">import { useState } from 'react'
+import { MaskedInput } from 'masklet/react'
+
+export function AadhaarField() {
+  const [aadhaar, setAadhaar] = useState('')
+  return (
+    &lt;label&gt;
+      Aadhaar number
+      &lt;MaskedInput
+        mask="aadhaar"
+        name="aadhaar"
+        value={aadhaar}
+        onValueChange={(raw, formatted, complete) =&gt; setAadhaar(raw)}
+      /&gt;
+    &lt;/label&gt;
+  )
+}</code></pre></div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-um" aria-labelledby="tab-um" tabindex="0" hidden>
+        <p>Use <code>useMask</code> with your own input, or an input from a component library. Spread <code>inputProps</code> on it.</p>
+        <div class="code" data-title="AmountField.jsx"><button class="copy" type="button" data-copy="code-um">Copy</button><pre><code id="code-um" data-lang="jsx">import { useMask } from 'masklet/react'
+
+export function AmountField() {
+  const { inputProps, raw, complete, valid } = useMask('inr')
+  return (
+    &lt;label&gt;
+      Amount
+      &lt;input {...inputProps} /&gt;
+      {complete &amp;&amp; valid &amp;&amp; &lt;small&gt;You entered {raw} rupees.&lt;/small&gt;}
+    &lt;/label&gt;
+  )
+}</code></pre></div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-rhf" aria-labelledby="tab-rhf" tabindex="0" hidden>
+        <p>Use <code>Controller</code> so the form stores the raw value. <code>register</code> also works, and then the form stores the formatted value.</p>
+        <div class="code" data-title="KycForm.jsx"><button class="copy" type="button" data-copy="code-rhf">Copy</button><pre><code id="code-rhf" data-lang="jsx">import { Controller, useForm } from 'react-hook-form'
+import { MaskedInput } from 'masklet/react'
+import { isValidPAN } from 'masklet'
+
+export function KycForm() {
+  const { control, handleSubmit } = useForm({ defaultValues: { pan: '' } })
+  return (
+    &lt;form onSubmit={handleSubmit((data) =&gt; console.log(data.pan))}&gt;
+      &lt;Controller
+        name="pan"
+        control={control}
+        rules={{ validate: (value) =&gt; isValidPAN(value) || 'Please enter a valid PAN.' }}
+        render={({ field }) =&gt; (
+          &lt;MaskedInput
+            mask="pan"
+            name={field.name}
+            value={field.value}
+            onValueChange={(raw) =&gt; field.onChange(raw)}
+            onBlur={field.onBlur}
+            ref={field.ref}
+          /&gt;
+        )}
+      /&gt;
+      &lt;button type="submit"&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</code></pre></div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0" hidden>
+        <p>The files in <code>masklet/react</code> start with <code>"use client"</code>, so you can use <code>MaskedInput</code> in a Server Component page. The core functions also run on the server, so you can check the value in a Server Action.</p>
+        <div class="code" data-title="app/kyc/page.tsx"><button class="copy" type="button" data-copy="code-next">Copy</button><pre><code id="code-next" data-lang="jsx">import { isValidAadhaar } from 'masklet'
+import { MaskedInput } from 'masklet/react'
+
+async function save(formData: FormData) {
+  'use server'
+  const aadhaar = String(formData.get('aadhaar'))
+  if (!isValidAadhaar(aadhaar)) throw new Error('Invalid Aadhaar number')
+  // save it
+}
+
+export default function Page() {
+  return (
+    &lt;form action={save}&gt;
+      &lt;label htmlFor="aadhaar"&gt;Aadhaar number&lt;/label&gt;
+      &lt;MaskedInput id="aadhaar" mask="aadhaar" name="aadhaar" required /&gt;
+      &lt;button type="submit"&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Validators ===================== -->
+  <section class="block" id="validators" aria-labelledby="validators-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Validators</div>
+        <h2 id="validators-title">Check values on the server too</h2>
+        <p>A mask helps while typing. When the form is sent, check the value again. The validators have no browser code, so they also run in Node.js. They ignore spaces and hyphens, and accept lower case letters.</p>
+      </div>
+      <div class="two-col val">
+        <div class="card">
+          <div class="card-head"><h3>Type anything</h3><span class="sub">no mask</span></div>
+          <div class="card-body stack">
+            <div>
+              <label class="label" for="val-input">Value to check</label>
+              <input class="field" id="val-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type or paste a value">
+            </div>
+            <div class="btn-row" id="val-examples" role="group" aria-label="Fake examples"></div>
+            <ul class="check-list" aria-live="polite">
+              <li class="check-row"><code>isValidAadhaar(value)</code><span id="v-aadhaar"><span class="pill off">false</span></span></li>
+              <li class="check-row"><code>isValidPAN(value)</code><span id="v-pan"><span class="pill off">false</span></span></li>
+              <li class="check-row"><code>isValidGSTIN(value)</code><span id="v-gstin"><span class="pill off">false</span></span></li>
+              <li class="check-row"><code>isValidIFSC(value)</code><span id="v-ifsc"><span class="pill off">false</span></span></li>
+              <li class="check-row"><code>luhn(value)</code><span id="v-luhn"><span class="pill off">false</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="code" data-title="validate.js"><button class="copy" type="button" data-copy="code-val">Copy</button><pre><code id="code-val" data-lang="js">import {
+  isValidAadhaar, isValidPAN, isValidGSTIN, isValidIFSC, luhn,
+} from 'masklet'
+
+isValidAadhaar('2345 6789 0124')   // true (made up)
+isValidAadhaar('2345 6789 0125')   // false: wrong check digit
+isValidPAN('ABCPK1234Z')           // true (made up)
+isValidPAN('ABCDE1234F')           // false: D is not a holder type
+isValidGSTIN('27ABCFK1234Z1ZL')    // true (made up)
+isValidIFSC('ABCD0001234')         // true
+luhn('4111 1111 1111 1111')        // true (a public test card)
+
+// On the server, check again before you save:
+if (!isValidPAN(body.pan)) {
+  return Response.json({ error: 'Invalid PAN' }, { status: 400 })
+}</code></pre></div>
+          <p class="note">A valid checksum proves the form of a number, not the person. A number that passes may still not exist, or may belong to someone else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Install ===================== -->
+  <section class="block" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Install</div>
+        <h2 id="install-title">Add it in a minute</h2>
+        <p>No other packages needed. ESM and CommonJS, with TypeScript types. React is optional: you need it only for <code>masklet/react</code>.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Package manager">
+        <button class="tab" role="tab" type="button" id="tab-npm" aria-controls="panel-npm" aria-selected="true">npm</button>
+        <button class="tab" role="tab" type="button" id="tab-pnpm" aria-controls="panel-pnpm" aria-selected="false" tabindex="-1">pnpm</button>
+        <button class="tab" role="tab" type="button" id="tab-yarn" aria-controls="panel-yarn" aria-selected="false" tabindex="-1">yarn</button>
+        <button class="tab" role="tab" type="button" id="tab-bun" aria-controls="panel-bun" aria-selected="false" tabindex="-1">bun</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-npm" aria-labelledby="tab-npm" tabindex="0">
+        <div class="code one"><button class="copy" type="button" data-copy="code-npm">Copy</button><pre><code id="code-npm">npm install masklet</code></pre></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-pnpm" aria-labelledby="tab-pnpm" tabindex="0" hidden>
+        <div class="code one"><button class="copy" type="button" data-copy="code-pnpm">Copy</button><pre><code id="code-pnpm">pnpm add masklet</code></pre></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-yarn" aria-labelledby="tab-yarn" tabindex="0" hidden>
+        <div class="code one"><button class="copy" type="button" data-copy="code-yarn">Copy</button><pre><code id="code-yarn">yarn add masklet</code></pre></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-bun" aria-labelledby="tab-bun" tabindex="0" hidden>
+        <div class="code one"><button class="copy" type="button" data-copy="code-bun">Copy</button><pre><code id="code-bun">bun add masklet</code></pre></div>
+      </div>
+
+      <div class="code-grid" style="margin-top:28px">
+        <div>
+          <p class="code-title">Plain JavaScript</p>
+          <div class="code" data-title="index.html"><button class="copy" type="button" data-copy="code-js">Copy</button><pre><code id="code-js" data-lang="html">&lt;label for="pan"&gt;PAN&lt;/label&gt;
+&lt;input id="pan" type="text"&gt;
+
+&lt;script type="module"&gt;
+  import { attachMask } from 'masklet'
+
+  const input = document.querySelector('#pan')
+  const pan = attachMask(input, 'pan', {
+    onChange: (raw, formatted, complete) =&gt; {
+      console.log(raw, complete)
+    },
+  })
+
+  pan.valid    // true when the PAN passes the checks
+  pan()        // removes the mask; the value stays
+&lt;/script&gt;</code></pre></div>
+        </div>
+        <div>
+          <p class="code-title">React</p>
+          <div class="code" data-title="Form.jsx"><button class="copy" type="button" data-copy="code-react">Copy</button><pre><code id="code-react" data-lang="jsx">import { MaskedInput, useMask } from 'masklet/react'
+import { format, unformat, validate } from 'masklet'
+
+&lt;MaskedInput mask="phone-in" defaultValue="9876543210" /&gt;
+
+format('9876543210', 'phone-in')        // '+91 98765 43210'
+unformat('+91 98765 43210', 'phone-in') // '9876543210'
+validate('29/02/2024', 'date-dmy')      // true (a leap year)</code></pre></div>
+        </div>
+      </div>
+      <p class="note">The full guide, with every option and the API, is in the <a href="https://github.com/ckgiri/masklet#readme">README</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Privacy ===================== -->
+  <section class="block" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="card privacy">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div>
+          <h2 id="privacy-title">Your data stays here</h2>
+          <p>Everything runs in your browser. Nothing you type is sent anywhere. Do not type real ID numbers into any demo site; use the fake examples.</p>
+          <p>This page makes no requests to other sites: no CDN, no web fonts, no analytics and no cookies. masklet is loaded from this site, as one small file. The links to GitHub and npm are plain links.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/ckgiri/masklet">GitHub</a>
+      <a href="https://www.npmjs.com/package/masklet">npm</a>
+      <a href="https://github.com/ckgiri/masklet#readme">Documentation</a>
+      <a href="https://github.com/ckgiri/masklet/issues">Report an issue</a>
+    </div>
+    <p>Everything runs in your browser. Nothing you type is sent anywhere. Do not type real ID numbers into any demo site; use the fake examples.</p>
+    <p>masklet helps users type the right thing. It does not keep bad data out: always check values again on your server. MIT licensed.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/demo.js"></script>
+</body>
+</html>

@@ -30,7 +30,7 @@
   "license": "MIT",
   "author": "CK Giri <ckgdev@gmail.com>",
   "funding": "https://github.com/ckgiri/masklet?sponsor=1",
-  "homepage": "https://github.com/ckgiri/masklet",
+  "homepage": "https://ckgiri.github.io/masklet/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ckgiri/masklet.git"
@@ -77,6 +77,7 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc -p .",
+    "demo:build": "esbuild src/index.ts --bundle --format=esm --minify --target=es2020 --outfile=docs/assets/masklet.js",
     "prepublishOnly": "npm run typecheck && npm run build && npm test"
   },
   "peerDependencies": {

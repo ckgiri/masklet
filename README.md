@@ -4,6 +4,8 @@ Input masks for form fields: phone numbers, dates, cards, and Indian formats lik
 
 [![npm version](https://img.shields.io/npm/v/masklet.svg)](https://www.npmjs.com/package/masklet) [![bundle size](https://img.shields.io/bundlephobia/minzip/masklet)](https://bundlephobia.com/package/masklet) [![license](https://img.shields.io/npm/l/masklet.svg)](LICENSE)
 
+**[Live demo](https://ckgiri.github.io/masklet/)**: try every preset, the pattern playground and the rupee formatter in your browser.
+
 An **input mask** formats what the user types, while they type. The user types `234567890124` and sees `2345 6789 0124`. The user types `1234567.5` and sees `₹12,34,567.5`.
 
 `masklet` gives you:
